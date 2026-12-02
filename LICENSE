@@ -20,5 +20,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The data in data/ is licensed under CC BY 4.0
+The MIT license above covers the code (index.html).
+
+Data in data/: the underlying calibration data is published by IBM Quantum,
+belongs to IBM and is subject to IBM's terms. The selection and compilation of
+fields and the derived values (predicted fidelities, broken coupler counts,
+calibration ages) are licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/).
