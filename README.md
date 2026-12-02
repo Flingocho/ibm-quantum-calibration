@@ -4,6 +4,8 @@ A public log of the calibration data IBM publishes for its quantum processors
 (Heron and Nighthawk families), read every hour. Maintained by
 [Jaime Vidal](https://github.com/Flingocho).
 
+Source: calibration data published by IBM Quantum (created using IBM Quantum).
+
 **Interactive charts: [https://flingocho.github.io/ibm-quantum-calibration/](https://flingocho.github.io/ibm-quantum-calibration/)**
 
 Latest reading: **2026-12-02T09:34:53+00:00 UTC** · 3 readings since 2026-12-02T09:32:27+00:00 UTC.
@@ -54,4 +56,11 @@ Latest reading: **2026-12-02T09:34:53+00:00 UTC** · 3 readings since 2026-12-02
 - [`data/summary.jsonl`](data/summary.jsonl): one line per backend and reading.
 - [`data/summary.csv`](data/summary.csv): the same as CSV.
 
-Data license: CC BY 4.0. Page code: MIT.
+## License
+
+- The underlying calibration data belongs to IBM and is subject to IBM's terms. Source: IBM Quantum.
+- Our own work (the selection and compilation of fields, and derived values such as
+  `best_7x7_predicted_fidelity`, `best_6x6_predicted_fidelity`, `broken_couplers` and the
+  calibration ages) is offered under CC BY 4.0.
+- Page code: MIT.
+- IBM, IBM Quantum, Heron and Nighthawk are trademarks of IBM.
