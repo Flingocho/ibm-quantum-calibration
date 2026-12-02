@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBM Quantum Calibration</title>
+<meta name="description" content="Public hour-by-hour log of the calibration of IBM quantum processors (Heron and Nighthawk).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1; --surface: #fcfcfb; --line: #e4e3df;
+  --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
+  --accent: #2a78d6;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --line: #2e2e2c;
+    --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e88;
+    --accent: #3987e5;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --line: #2e2e2c;
+  --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e88;
+  --accent: #3987e5;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 "Space Grotesk", system-ui, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 64px; }
+header h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+header p { color: var(--text-2); margin: 0 0 6px; max-width: 760px; }
+.meta { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 24px 0 12px; }
+.controls button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text-2); cursor: pointer; }
+.controls button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 20px; font-size: 13px; color: var(--text-2); }
+.legend label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+.legend .sw { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+.legend .sw.dash { border-top-style: dashed; }
+.legend input { margin: 0; accent-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 8px; min-width: 0; }
+.card h2 { font-size: 14px; font-weight: 500; margin: 0 0 2px; }
+.card p { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.card .box { position: relative; height: 230px; }
+section.table { margin-top: 32px; }
+section.table h2 { font-size: 18px; margin: 0 0 10px; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+th { color: var(--text-2); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-family: "JetBrains Mono", monospace; }
+.note { color: var(--text-2); font-size: 13px; margin-top: 28px; max-width: 820px; }
+.note li { margin-bottom: 4px; }
+a { color: var(--accent); }
+.err { color: var(--s8); }
+@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } .card .box { height: 200px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>IBM Quantum calibration, hour by hour</h1>
+  <p>A public log of the calibration data IBM publishes for its Heron and Nighthawk processors, read every hour. It shows how much each machine's quality varies, when IBM recalibrates, and which square-lattice patch each Nighthawk offers.</p>
+  <div class="meta" id="meta">Loading data…</div>
+</header>
+
+<div class="controls" role="group" aria-label="Period">
+  <button data-h="24">24 h</button>
+  <button data-h="168" aria-pressed="true">7 days</button>
+  <button data-h="720">30 days</button>
+  <button data-h="0">All</button>
+</div>
+<div class="legend" id="legend"></div>
+
+<div class="grid" id="charts"></div>
+
+<section class="table">
+  <h2>Latest reading</h2>
+  <div class="scroll"><table id="table"></table></div>
+</section>
+
+<div class="note">
+  <ul>
+    <li>Solid line: Nighthawk (square-lattice coupling, 120 qubits). Dashed: Heron (heavy-hex, 156 qubits). Large dots mark the hours when IBM published a new calibration.</li>
+    <li><b>Best 7×7 predicted fidelity</b>: product of the fidelities of every gate and readout of a 49-qubit, 16-layer circuit that uses every healthy coupler of the best 7×7 patch of the chip. Reported gate errors leave out idling and crosstalk, so real circuits usually perform worse. Use it to compare machines and moments, not as a real result.</li>
+    <li>This is IBM's own calibration data. Hours without a reading are gaps. Not affiliated with IBM. Data: <a href="data/summary.jsonl">JSONL</a> · <a href="data/summary.csv">CSV</a> (CC BY 4.0) · <a href="https://github.com/Flingocho/ibm-quantum-calibration">repository</a>.</li>
+  </ul>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const ORDER = ["ibm_phoenix", "ibm_chicago", "ibm_boston", "ibm_pittsburgh", "ibm_marrakesh", "ibm_kingston", "ibm_fez"];
+const PANELS = [
+  ["error_2q_median", "Two-qubit gate error", "Median over healthy couplers, %", 100, false],
+  ["broken_couplers", "Broken couplers", "Error ≥ 5% (disabled ones included)", 1, false],
+  ["best_7x7_predicted_fidelity", "Predicted fidelity, best 7×7 patch", "Nighthawk only · 49 qubits, 16 layers", 1, false],
+  ["best_6x6_predicted_fidelity", "Predicted fidelity, best 6×6 patch", "Nighthawk only · 36 qubits, 16 layers", 1, false],
+  ["readout_error_median", "Readout error", "Median per qubit, %", 100, false],
+  ["t1_median_us", "T1", "Median per qubit, µs", 1, false],
+  ["age_2q_median_h", "Two-qubit calibration age", "Hours since IBM measured the gates", 1, false],
+  ["queue", "Queued jobs", "Log scale (plots queue + 1 so zero shows)", 1, true],
+];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const colorOf = b => { let i = ORDER.indexOf(b); if (i < 0) { ORDER.push(b); i = ORDER.length - 1; } return i < 8 ? css(`--s${i + 1}`) : css("--muted"); };
+const isNH = f => /nighthawk/i.test(f.family || "");
+const family = f => f.family || "";
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtT = ms => { const d = new Date(ms); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,"0")}:00`; };
+
+let rows = [], hours = 168, hidden = new Set(), charts = [];
+
+function filtered() {
+  if (!hours) return rows;
+  const tmax = Math.max(...rows.map(f => f._t));
+  return rows.filter(f => f._t >= tmax - hours * 3600e3);
+}
+
+function draw() {
+  charts.forEach(c => c.destroy()); charts = [];
+  const container = document.getElementById("charts"); container.innerHTML = "";
+  const data = filtered();
+  const backends = [...new Set(rows.map(f => f.backend))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const grid = css("--line"), txt = css("--text-2"), surf = css("--surface");
+  for (const [key, title, sub, scale, log] of PANELS) {
+    const series = backends.filter(b => !hidden.has(b)).map(b => {
+      const s = data.filter(f => f.backend === b && f[key] !== null && f[key] !== undefined);
+      if (!s.length) return null;
+      const c = colorOf(b);
+      return { label: b, data: s.map(f => ({ x: f._t, y: log ? f[key] + 1 : f[key] * scale, real: f[key] * scale, changed: f.calibration_changed })),
+        borderColor: c, backgroundColor: c, borderWidth: 2, borderDash: isNH(s[0]) ? [] : [6, 4],
+        pointRadius: ctx => ctx.raw && ctx.raw.changed ? 4 : 0, pointHoverRadius: 5,
+        pointBorderColor: surf, pointBorderWidth: 2, tension: 0, spanGaps: 2 * 3600e3 };
+    }).filter(Boolean);
+    if (!series.length) continue;
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<h2>${title}</h2><p>${sub}</p><div class="box"><canvas aria-label="${title}"></canvas></div>`;
+    container.appendChild(card);
+    charts.push(new Chart(card.querySelector("canvas"), {
+      type: "line", data: { datasets: series },
+      options: { maintainAspectRatio: false, animation: false, parsing: false, normalized: true,
+        interaction: { mode: "nearest", axis: "x", intersect: false },
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { title: it => fmtT(it[0].parsed.x) + " UTC",
+            label: it => `${it.dataset.label}: ${Number(it.raw.real).toLocaleString("en", { maximumFractionDigits: 3 })}${it.raw.changed ? " · new calibration" : ""}` } } },
+        scales: {
+          x: { type: "linear", ticks: { color: txt, maxTicksLimit: 6, callback: v => fmtT(v) }, grid: { color: grid } },
+          y: { type: log ? "logarithmic" : "linear", ticks: { color: txt, maxTicksLimit: 6 }, grid: { color: grid } } } }
+    }));
+  }
+}
+
+function renderLegend() {
+  const backends = [...new Set(rows.map(f => f.backend))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const el = document.getElementById("legend"); el.innerHTML = "";
+  for (const b of backends) {
+    const f = rows.find(x => x.backend === b);
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" ${hidden.has(b) ? "" : "checked"}><span class="sw ${isNH(f) ? "" : "dash"}" style="border-color:${colorOf(b)}"></span>${b} <span style="color:var(--muted)">${family(f)}</span>`;
+    l.querySelector("input").onchange = e => { e.target.checked ? hidden.delete(b) : hidden.add(b); draw(); };
+    el.appendChild(l);
+  }
+}
+
+function renderTable() {
+  const tmax = Math.max(...rows.map(f => f._t));
+  const latest = rows.filter(f => f._t === tmax).sort((a, b) => ORDER.indexOf(a.backend) - ORDER.indexOf(b.backend));
+  const p = (x, d = 2) => x == null ? "—" : (x * 100).toFixed(d) + "%";
+  let h = "<tr><th>Backend</th><th>Family</th><th>2q error</th><th>Broken</th><th>Readout</th><th>T1</th><th>2q cal. age</th><th>Queue</th><th>Best 7×7</th></tr>";
+  for (const f of latest) {
+    const z = !("best_7x7_predicted_fidelity" in f) ? "—" : f.best_7x7_predicted_fidelity == null ? "none" : `${f.best_7x7_predicted_fidelity.toFixed(3)} (${f.best_7x7_omitted_couplers} omitted)`;
+    h += `<tr><td>${f.backend}</td><td>${family(f)}</td><td class="num">${p(f.error_2q_median)}</td><td class="num">${f.broken_couplers}/${f.couplers}</td><td class="num">${p(f.readout_error_median)}</td><td class="num">${f.t1_median_us == null ? "—" : f.t1_median_us.toFixed(0) + " µs"}</td><td class="num">${f.age_2q_median_h == null ? "—" : f.age_2q_median_h.toFixed(1) + " h"}</td><td class="num">${f.queue}</td><td class="num">${z}</td></tr>`;
+  }
+  document.getElementById("table").innerHTML = h;
+}
+
+document.querySelectorAll(".controls button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".controls button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  hours = Number(b.dataset.h); draw();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderLegend(); draw(); });
+
+fetch("data/summary.jsonl", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
+  rows = t.split("\n").filter(Boolean).map(l => { const f = JSON.parse(l); f._t = Date.parse(f.time); return f; });
+  const ts = [...new Set(rows.map(f => f._t))];
+  document.getElementById("meta").textContent = `Latest reading: ${new Date(Math.max(...ts)).toISOString().slice(0, 16).replace("T", " ")} UTC · ${ts.length} readings since ${new Date(Math.min(...ts)).toISOString().slice(0, 10)}`;
+  renderLegend(); draw(); renderTable();
+}).catch(e => { document.getElementById("meta").innerHTML = `<span class="err">Could not load the data (${e.message}).</span>`; });
+</script>
+</body>
+</html>

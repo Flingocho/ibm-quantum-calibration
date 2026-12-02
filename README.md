@@ -1,0 +1,57 @@
+# IBM Quantum calibration, hour by hour
+
+A public log of the calibration data IBM publishes for its quantum processors
+(Heron and Nighthawk families), read every hour. Maintained by
+[Jaime Vidal](https://github.com/Flingocho).
+
+**Interactive charts: [https://flingocho.github.io/ibm-quantum-calibration/](https://flingocho.github.io/ibm-quantum-calibration/)**
+
+Latest reading: **2026-12-02T09:34:53+00:00 UTC** · 3 readings since 2026-12-02T09:32:27+00:00 UTC.
+
+## Latest reading
+
+| Backend | Family | 2q error (median) | Broken couplers | Readout error (median) | T1 (median) | 2q calibration age | Queue | Best 7×7 predicted |
+|---|---|---|---|---|---|---|---|---|
+| ibm_fez | Heron r2 | 0.24% | 8 of 176 | 1.11% | 131 µs | 27.2 h | 4 | — |
+| ibm_kingston | Heron r2 | 0.21% | 8 of 176 | 1.06% | 248 µs | 2.5 h | 5 | — |
+| ibm_marrakesh | Heron r2 | 0.24% | 7 of 176 | 1.96% | 177 µs | 3.0 h | 0 | — |
+| ibm_boston | Heron r3 | 0.12% | 4 of 176 | 0.41% | 270 µs | 1.9 h | 1 | — |
+| ibm_pittsburgh | Heron r3 | 0.14% | 10 of 176 | 0.45% | 309 µs | 7.9 h | 1 | — |
+| ibm_chicago | Nighthawk r2 | 0.17% | 16 of 218 | 0.68% | 180 µs | 3.1 h | 26 | none |
+| ibm_phoenix | Nighthawk r2 | 0.18% | 10 of 218 | 0.43% | 175 µs | 20.9 h | 166 | 0.131 (3 omitted) |
+
+## History by backend
+
+| Backend | Readings | 2q error: min / median / max | Broken couplers: min–max | New calibrations seen | Hours (UTC) when it changed |
+|---|---|---|---|---|---|
+| ibm_boston | 3 | 0.12% / 0.12% / 0.12% | 4–4 | 1 | 09h |
+| ibm_chicago | 3 | 0.17% / 0.17% / 0.17% | 16–16 | 0 | — |
+| ibm_fez | 3 | 0.24% / 0.24% / 0.24% | 8–8 | 0 | — |
+| ibm_kingston | 3 | 0.21% / 0.21% / 0.21% | 8–8 | 0 | — |
+| ibm_marrakesh | 3 | 0.24% / 0.24% / 0.24% | 7–7 | 0 | — |
+| ibm_phoenix | 3 | 0.18% / 0.18% / 0.18% | 10–10 | 0 | — |
+| ibm_pittsburgh | 3 | 0.14% / 0.14% / 0.14% | 10–10 | 0 | — |
+
+## What each column means
+
+- **2q error**: two-qubit gate (CZ) error reported by IBM, median over healthy couplers.
+- **Broken couplers**: error ≥ 5% (IBM reports 100% for couplers it has disabled).
+- **2q calibration age**: hours since IBM last measured those gates (median).
+- **Best 7×7 predicted** (Nighthawk only, which has square-lattice coupling): predicted fidelity
+  of a 49-qubit, 16-layer circuit that uses every healthy coupler of the best 7×7 patch of the
+  chip. It is the product of the fidelities of every gate and readout.
+- **New calibrations**: readings in which the published calibration changed since the previous one.
+
+## Limitations
+
+- This is IBM's own calibration data. Reported gate errors leave out idling and crosstalk, so
+  real circuits usually perform worse. Use it to compare machines and moments.
+- Hours without a reading are gaps (the monitor runs on a personal computer).
+- Not affiliated with IBM.
+
+## Data
+
+- [`data/summary.jsonl`](data/summary.jsonl): one line per backend and reading.
+- [`data/summary.csv`](data/summary.csv): the same as CSV.
+
+Data license: CC BY 4.0. Page code: MIT.
