@@ -8,31 +8,31 @@ Source: calibration data published by IBM Quantum (created using IBM Quantum).
 
 **Interactive charts: [https://flingocho.github.io/ibm-quantum-calibration/](https://flingocho.github.io/ibm-quantum-calibration/)**
 
-Latest reading: **2026-12-04T13:05:15+00:00 UTC** · 56 readings since 2026-12-02T09:32:27+00:00 UTC.
+Latest reading: **2026-12-04T14:05:16+00:00 UTC** · 57 readings since 2026-12-02T09:32:27+00:00 UTC.
 
 ## Latest reading
 
 | Backend | Family | 2q error (median) | Broken couplers | Readout error (median) | T1 (median) | 2q calibration age | Queue | Best 7×7 predicted |
 |---|---|---|---|---|---|---|---|---|
-| ibm_fez | Heron r2 | 0.24% | 7 of 176 | 1.17% | 148 µs | 26.0 h | 0 | — |
-| ibm_kingston | Heron r2 | 0.19% | 6 of 176 | 1.08% | 258 µs | 27.9 h | 0 | — |
-| ibm_marrakesh | Heron r2 | 0.24% | 6 of 176 | 1.72% | 171 µs | 15.1 h | 0 | — |
-| ibm_boston | Heron r3 | 0.12% | 4 of 176 | 0.37% | 274 µs | 29.5 h | 4 | — |
-| ibm_pittsburgh | Heron r3 | 0.15% | 10 of 176 | 0.54% | 295 µs | 42.1 h | 0 | — |
-| ibm_chicago | Nighthawk r2 | 0.19% | 17 of 218 | 0.64% | 186 µs | 31.1 h | 13 | none |
-| ibm_phoenix | Nighthawk r2 | 0.18% | 11 of 218 | 0.45% | 173 µs | 37.8 h | 128 | 0.134 (2 omitted) |
+| ibm_fez | Heron r2 | 0.24% | 7 of 176 | 1.17% | 148 µs | 27.0 h | 0 | — |
+| ibm_kingston | Heron r2 | 0.19% | 6 of 176 | 1.08% | 258 µs | 28.9 h | 1 | — |
+| ibm_marrakesh | Heron r2 | 0.24% | 6 of 176 | 1.72% | 171 µs | 16.1 h | 1 | — |
+| ibm_boston | Heron r3 | 0.12% | 4 of 176 | 0.37% | 274 µs | 30.5 h | 34 | — |
+| ibm_pittsburgh | Heron r3 | 0.15% | 10 of 176 | 0.54% | 295 µs | 43.1 h | 0 | — |
+| ibm_chicago | Nighthawk r2 | 0.19% | 17 of 218 | 0.64% | 186 µs | 32.1 h | 1 | none |
+| ibm_phoenix | Nighthawk r2 | 0.18% | 11 of 218 | 0.45% | 173 µs | 38.8 h | 135 | 0.134 (2 omitted) |
 
 ## History by backend
 
 | Backend | Readings | 2q error: min / median / max | Broken couplers: min–max | New calibrations seen | Hours (UTC) when it changed |
 |---|---|---|---|---|---|
-| ibm_boston | 56 | 0.12% / 0.12% / 0.12% | 4–4 | 45 | 00h, 01h, 02h×2, 03h, 04h×2, 05h×2, 06h×2, 07h, 08h×3, 09h×2, 10h×3, 11h×2, 12h×3, 13h×3, 14h×2, 15h×2, 16h, 17h×2, 18h×2, 19h, 20h×2, 21h, 22h×2, 23h×2 |
-| ibm_chicago | 56 | 0.17% / 0.19% / 0.19% | 16–17 | 14 | 02h, 04h, 06h, 07h, 08h, 10h×2, 11h, 12h, 13h, 15h, 17h, 18h, 21h |
-| ibm_fez | 56 | 0.23% / 0.24% / 0.24% | 7–8 | 45 | 00h×2, 01h×2, 02h, 03h×2, 04h×2, 05h, 06h, 07h×2, 08h×2, 09h, 10h×3, 11h×2, 12h×3, 13h×3, 14h×2, 15h×2, 16h×2, 17h×2, 18h×2, 19h, 20h×2, 21h×2, 22h, 23h×2 |
-| ibm_kingston | 56 | 0.19% / 0.19% / 0.21% | 6–8 | 47 | 00h×2, 01h×2, 02h, 03h×2, 04h×2, 05h, 06h×2, 07h×2, 08h×3, 09h, 10h×3, 11h×3, 12h×2, 13h×3, 14h×2, 15h×2, 16h×2, 17h×2, 18h×2, 19h, 20h×2, 21h×2, 22h, 23h×2 |
-| ibm_marrakesh | 56 | 0.24% / 0.24% / 0.24% | 6–8 | 51 | 00h×2, 01h×2, 02h×2, 03h×2, 04h×2, 05h×2, 06h×2, 07h×2, 08h×3, 09h, 10h×3, 11h×2, 12h×3, 13h×3, 14h×2, 15h×2, 16h×2, 17h×2, 18h×2, 19h×2, 20h×2, 21h×2, 22h×2, 23h×2 |
-| ibm_phoenix | 56 | 0.18% / 0.18% / 0.18% | 10–11 | 19 | 00h, 01h, 02h×2, 03h, 05h, 08h×2, 11h, 13h, 15h, 16h, 17h×2, 18h, 19h, 20h×2, 23h |
-| ibm_pittsburgh | 56 | 0.14% / 0.15% / 0.15% | 10–10 | 24 | 00h, 02h, 05h, 06h, 07h, 08h, 11h×2, 12h, 13h×2, 14h, 15h, 16h, 17h, 18h×2, 19h, 20h×2, 21h×2, 22h, 23h |
+| ibm_boston | 57 | 0.12% / 0.12% / 0.12% | 4–4 | 46 | 00h, 01h, 02h×2, 03h, 04h×2, 05h×2, 06h×2, 07h, 08h×3, 09h×2, 10h×3, 11h×2, 12h×3, 13h×3, 14h×3, 15h×2, 16h, 17h×2, 18h×2, 19h, 20h×2, 21h, 22h×2, 23h×2 |
+| ibm_chicago | 57 | 0.17% / 0.19% / 0.19% | 16–17 | 14 | 02h, 04h, 06h, 07h, 08h, 10h×2, 11h, 12h, 13h, 15h, 17h, 18h, 21h |
+| ibm_fez | 57 | 0.23% / 0.24% / 0.24% | 7–8 | 45 | 00h×2, 01h×2, 02h, 03h×2, 04h×2, 05h, 06h, 07h×2, 08h×2, 09h, 10h×3, 11h×2, 12h×3, 13h×3, 14h×2, 15h×2, 16h×2, 17h×2, 18h×2, 19h, 20h×2, 21h×2, 22h, 23h×2 |
+| ibm_kingston | 57 | 0.19% / 0.19% / 0.21% | 6–8 | 48 | 00h×2, 01h×2, 02h, 03h×2, 04h×2, 05h, 06h×2, 07h×2, 08h×3, 09h, 10h×3, 11h×3, 12h×2, 13h×3, 14h×3, 15h×2, 16h×2, 17h×2, 18h×2, 19h, 20h×2, 21h×2, 22h, 23h×2 |
+| ibm_marrakesh | 57 | 0.24% / 0.24% / 0.24% | 6–8 | 52 | 00h×2, 01h×2, 02h×2, 03h×2, 04h×2, 05h×2, 06h×2, 07h×2, 08h×3, 09h, 10h×3, 11h×2, 12h×3, 13h×3, 14h×3, 15h×2, 16h×2, 17h×2, 18h×2, 19h×2, 20h×2, 21h×2, 22h×2, 23h×2 |
+| ibm_phoenix | 57 | 0.18% / 0.18% / 0.18% | 10–11 | 19 | 00h, 01h, 02h×2, 03h, 05h, 08h×2, 11h, 13h, 15h, 16h, 17h×2, 18h, 19h, 20h×2, 23h |
+| ibm_pittsburgh | 57 | 0.14% / 0.15% / 0.15% | 10–10 | 25 | 00h, 02h, 05h, 06h, 07h, 08h, 11h×2, 12h, 13h×2, 14h×2, 15h, 16h, 17h, 18h×2, 19h, 20h×2, 21h×2, 22h, 23h |
 
 ## What each column means
 
